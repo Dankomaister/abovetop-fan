@@ -1,0 +1,18 @@
+name: Hardware compatibility
+description: Share a device identification or a read-only observation.
+title: "[Hardware] "
+body:
+  - type: textarea
+    id: device
+    attributes:
+      label: Hardware and USB interface
+      description: List the GPU/controller model, VID/PID, manufacturer/product strings, interface class, endpoint types and report sizes, if known. Omit serial numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: What you observed
+      description: Give the distribution, project version, backend and relevant read-only results. A summary is enough. Keep configuration backups, full captures and vendor software private.
+    validations:
+      required: true

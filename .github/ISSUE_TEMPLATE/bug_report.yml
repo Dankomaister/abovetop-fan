@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a reproducible problem with the application.
+title: "[Bug] "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include distro, project version or commit, Python version, backend, and whether you used a physical or mock controller.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and result
+      description: Describe the steps, what happened, and what you expected. Redact serial numbers, usernames and local paths from any excerpts.
+    validations:
+      required: true

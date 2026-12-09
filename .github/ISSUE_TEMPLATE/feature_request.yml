@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to the CLI, GUI or controller library.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Explain the use case and how the current application handles it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior you want and any device or protocol evidence it depends on.

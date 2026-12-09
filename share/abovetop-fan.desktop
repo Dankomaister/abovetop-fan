@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 Daniel Hedman
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[Desktop Entry]
+Type=Application
+Name=Abovetop Fan Controller
+Comment=Monitor the USB fan controller and edit hardware profiles
+Exec=abovetop-fan gui
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+StartupWMClass=abovetop-fan

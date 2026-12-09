@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Daniel Hedman
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Abovetop RTX 4070 LP - libusb access
+SUBSYSTEM=="usb", ATTR{idVendor}=="28e9", ATTR{idProduct}=="028a", MODE="0660", TAG+="uaccess"
+
+# Abovetop RTX 4070 LP - hidraw access
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28e9", ATTRS{idProduct}=="028a", MODE="0660", TAG+="uaccess"

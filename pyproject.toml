@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abovetop-fan"
+version = "0.1.0"
+description = "Native Linux monitor and curve editor for the Abovetop RTX 4070 LP USB fan controller"
+readme = "README.md"
+authors = [{ name = "Daniel Hedman" }]
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = ["hidapi>=0.14"]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: System :: Hardware",
+]
+
+[project.urls]
+Repository = "https://github.com/Dankomaister/abovetop-fan"
+Documentation = "https://github.com/Dankomaister/abovetop-fan/blob/main/README.md"
+Issues = "https://github.com/Dankomaister/abovetop-fan/issues"
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+pyusb = ["pyusb>=1.2"]
+dev = ["pytest>=7", "wheel"]
+
+[project.scripts]
+abovetop-fan = "abovetop_fan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["share/abovetop-fan.desktop"]
+"share/abovetop-fan/udev" = ["udev/70-abovetop-fan.rules"]
+
+# Normalize tar headers so source releases do not disclose the builder's login.
+[tool.distutils.sdist]
+owner = "root"
+group = "root"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["hardware: explicitly opted-in read-only test on a connected controller"]
